@@ -14,5 +14,5 @@ export const variables = defineEnvVars({
 		schema: (value) => value
 	},
 	PUBLIC_LIGHTGALLERY_KEY: { public: true, static: true },
-	SANITY_CHARITY_SINGERS_API_READ_TOKEN: { static: true }
+	SANITY_CHARITY_SINGERS_API_READ_TOKEN: { static: true, schema: (value) => value }
 });
