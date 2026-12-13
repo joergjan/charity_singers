@@ -2,6 +2,7 @@
   "name": "charity-singers",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.34.10",
   "workspaces": [
     "sveltekit-app",
     "studio"

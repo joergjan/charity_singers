@@ -33,6 +33,9 @@ To create a production version of your app:
 npm run build
 ```
 
+`SANITY_CHARITY_SINGERS_API_READ_TOKEN` is not needed for the public site build.
+Set it at build time if using the authenticated Sanity server client.
+
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
