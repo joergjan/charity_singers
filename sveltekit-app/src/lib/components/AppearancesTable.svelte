@@ -2,7 +2,7 @@
 	import { MapPin, ExternalLink } from 'lucide-svelte';
 	import { formatDate } from '$lib/utils';
 	import { Button } from '$lib/components/ui/button';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	interface Props {
 		appearances?: Appearance[];
@@ -16,7 +16,7 @@
 		<div class="text-center sm:flex-auto">
 			<h1 class="text-lg font-semibold">Auftritte</h1>
 
-			{#if $page.url.pathname.includes('appearances')}
+			{#if page.url.pathname.includes('appearances')}
 				<p class="mt-2 mb-10 text-sm text-gray-300">
 					Alle unsere anstehenden Auftritte auf einen Blick.
 				</p>
@@ -56,7 +56,7 @@
 {:else}
 	<div class="pt-5 text-center">Momentan haben wir keine anstehenden Auftritte</div>
 {/if}
-{#if !$page.url.pathname.includes('appearances')}
+{#if !page.url.pathname.includes('appearances')}
 	<div class="flex items-center justify-center">
 		<Button href="/appearances">
 			<p class="pr-2">Alle Auftritte</p>

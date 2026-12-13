@@ -3,7 +3,7 @@
 	import { ExternalLink } from 'lucide-svelte';
 	import { urlFor } from '$lib/sanity/image';
 	import { Button } from '$lib/components/ui/button';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	interface Props {
 		blogPosts: BlogPost[];
@@ -47,7 +47,7 @@
 				</div>
 			</div>
 		{/each}
-		{#if !$page.url.pathname.includes('blog')}
+		{#if !page.url.pathname.includes('blog')}
 			<div class="flex items-center justify-center pt-7">
 				<Button href="/blog">
 					<p class="pr-2">Alle Blogeinträge</p>

@@ -18,10 +18,11 @@
 
 	onMount(() => {
 		if (gallery) {
-			lightGallery(gallery, {
+			const instance = lightGallery(gallery, {
 				licenseKey: PUBLIC_LIGHTGALLERY_KEY,
 				speed: 100
 			});
+			return () => instance.destroy();
 		}
 	});
 </script>

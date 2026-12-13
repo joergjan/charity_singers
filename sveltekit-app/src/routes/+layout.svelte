@@ -6,9 +6,19 @@
 	import Note from '$lib/components/Note.svelte';
 	import Logo from '$lib/components/Logo.svelte';
 	import { dev } from '$app/env';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
+	import { inject, pageview } from '@vercel/analytics';
 
-	injectAnalytics({ mode: dev ? 'development' : 'production' });
+	$effect(() => {
+		inject({
+			mode: dev ? 'development' : 'production',
+			basePath: import.meta.env.VITE_VERCEL_OBSERVABILITY_BASEPATH,
+			disableAutoTrack: true,
+			framework: 'sveltekit'
+		});
+		if (page.route.id) {
+			pageview({ route: page.route.id, path: page.url.pathname });
+		}
+	});
 
 	let menu: boolean = $state(false);
 	let isMobile: boolean = $state(false);
