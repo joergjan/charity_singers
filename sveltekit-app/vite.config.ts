@@ -8,9 +8,9 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
-			adapter: adapter(),
+			adapter: adapter({ runtime: 'nodejs22.x' }),
 			alias: {
-				'$lib': 'src/lib'
+				$lib: 'src/lib'
 			},
 			preprocess: vitePreprocess()
 		})
